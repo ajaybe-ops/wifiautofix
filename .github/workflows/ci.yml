@@ -32,28 +32,20 @@ jobs:
           }
           Write-Host 'No analyzer findings.'
 
-  test:
-    name: Pester (${{ matrix.label }})
+  test-windows-powershell:
+    name: Pester (Windows PowerShell 5.1)
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - shell: powershell
-            label: Windows PowerShell 5.1
-          - shell: pwsh
-            label: PowerShell 7
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Install Pester 5
-        shell: ${{ matrix.shell }}
+        shell: powershell
         run: |
           Install-Module Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser -SkipPublisherCheck
 
       - name: Run the test suite
-        shell: ${{ matrix.shell }}
+        shell: powershell
         run: |
           $config = New-PesterConfiguration
           $config.Run.Path = './tests'
@@ -73,6 +65,43 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results-${{ matrix.shell }}
+          name: test-results-windows-powershell
+          path: test-results.xml
+          if-no-files-found: ignore
+
+  test-pwsh:
+    name: Pester (PowerShell 7)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Pester 5
+        shell: pwsh
+        run: |
+          Install-Module Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser -SkipPublisherCheck
+
+      - name: Run the test suite
+        shell: pwsh
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = './tests'
+          $config.Run.PassThru = $true
+          $config.Output.Verbosity = 'Detailed'
+          $config.TestResult.Enabled = $true
+          $config.TestResult.OutputFormat = 'NUnitXml'
+          $config.TestResult.OutputPath = './test-results.xml'
+
+          $result = Invoke-Pester -Configuration $config
+          Write-Host ("Passed: {0}  Failed: {1}  Total: {2}" -f $result.PassedCount, $result.FailedCount, $result.TotalCount)
+          if ($result.FailedCount -gt 0) {
+            throw "$($result.FailedCount) test(s) failed"
+          }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-pwsh
           path: test-results.xml
           if-no-files-found: ignore
