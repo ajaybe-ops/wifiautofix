@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="WiFiAutoFix">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <g fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round">
+    <path d="M13 25a27 27 0 0 1 38 0"/>
+    <path d="M20 33a17 17 0 0 1 24 0"/>
+    <path d="M27 41a7 7 0 0 1 10 0"/>
+  </g>
+  <circle cx="32" cy="49" r="3" fill="#22d3ee"/>
+  <circle cx="49" cy="47" r="11" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+  <path d="M44 47.5l3.5 3.5 6-6.5" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

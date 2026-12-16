@@ -1,0 +1,16 @@
+# Logs and test output
+*.log
+test-results.xml
+TestResults/
+
+# Editor and OS noise
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# PowerShell artifacts
+*.pssc
+*.ps1xml
+__pycache__/

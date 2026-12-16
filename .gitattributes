@@ -1,0 +1,10 @@
+# Line endings per file type: the shipped Windows files need CRLF, the rest is LF.
+* text=auto
+*.ps1 text eol=crlf
+*.psd1 text eol=crlf
+*.bat text eol=crlf
+*.txt text eol=crlf
+*.md text eol=lf
+*.yml text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
